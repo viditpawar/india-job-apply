@@ -45,7 +45,6 @@ def main():
         "TIME_LABEL": s["time_label"],
         "TIMEZONE_LABEL": s["timezone_label"],
         "RUN_ID_SUFFIX": s["run_id_suffix"],
-        "MONDAY_LOOKBACK": s["monday_lookback"],
         "PROFILE": profile,
         "ROLE_TITLES": ", ".join(cfg["role_titles"]),
         "EXPERIENCE_RULE": cfg["experience_rule"],

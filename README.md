@@ -1,9 +1,9 @@
 # India job search automation (Claude scheduled task)
 
-A daily job search that runs by itself in the cloud with Claude, so your laptop can be off. Each weekday it:
+A daily search for jobs **in India** that runs by itself in the cloud with Claude, so your laptop can be off. It works from anywhere: you live in India or abroad, and you pick the time zone, time and days. Each run it:
 
 1. Searches LinkedIn, Indeed, Cutshort and the career sites of about 35 companies (Greenhouse, Lever, Ashby) for jobs in Indian cities.
-2. Keeps only **fresh** postings: first published in the last 24 hours, or since Friday on Mondays.
+2. Keeps only **fresh** postings: first published since the previous run (normally the last 24 hours).
 3. Drops **reposted** jobs and **LinkedIn Easy Apply** jobs.
 4. Opens every remaining posting, scores it 0–100 against your resume, and writes why it fits and what's missing.
 5. Adds the jobs to a private **tracker page** (one page with every job ever sent, filterable by day, city and fit).
@@ -12,7 +12,7 @@ A daily job search that runs by itself in the cloud with Claude, so your laptop 
 It never applies to anything. You read the list and apply yourself.
 
 ```
-2 p.m. MST, Mon–Fri ─▶ Claude cloud session ─▶ LinkedIn / Indeed / Cutshort / career sites
+your time, your days ─▶ Claude cloud session ─▶ LinkedIn / Indeed / Cutshort / career sites
                                     │
                                     ├─▶ filter: fresh, not reposted, not Easy Apply, not already sent
                                     ├─▶ open + score each posting against profile.md
@@ -51,7 +51,7 @@ Claude follows [`CLAUDE.md`](CLAUDE.md): it asks a few questions (cities, roles,
 | `search_keywords`, `linkedin_locations` | LinkedIn searches (use LinkedIn's own location spelling) |
 | `indeed_keywords`, `indeed_cities` | Indeed searches |
 | `boards` | Company career sites to check (see "Adding companies") |
-| `schedule` | Run time and days (the `cron` value is what you give the scheduled task) |
+| `schedule` | Your time zone, run time and days (the `cron` value is what you give the scheduled task) |
 | `min_fit`, `max_jobs_per_run` | How strict, how many |
 
 **3. Allow the job sites on the network.** Cloud sessions can only reach allowed sites. At claude.ai/code, open your cloud environment's settings and add these hosts to the allowed list (or ask Claude in a session to add them; it shows you an approval card):
@@ -75,7 +75,18 @@ cutshort.io
 python3 scripts/make_prompt.py
 ```
 
-This writes `prompt.out.md` and prints the schedule (for example `CRON_TZ=America/Phoenix 0 14 * * 1-5`, which is 2 p.m. Arizona time, Monday to Friday). Then create the scheduled task at claude.ai/code. The easiest way is to ask Claude in a session: *"Create a scheduled task named 'India job search' that starts a new session each run, on the schedule `<cron>`, with the prompt in prompt.out.md, and turn on email and push notifications."*
+This writes `prompt.out.md` and prints the schedule from `config.json`. The schedule uses your own time zone. The example is `CRON_TZ=Asia/Kolkata 0 9 * * 1-5`, which is 9 a.m. India time, Monday to Friday. Some others:
+
+| You want | `cron` |
+|---|---|
+| 9 a.m. India time, weekdays | `CRON_TZ=Asia/Kolkata 0 9 * * 1-5` |
+| 8 p.m. India time, every day | `CRON_TZ=Asia/Kolkata 0 20 * * *` |
+| 7 a.m. London time, weekdays | `CRON_TZ=Europe/London 0 7 * * 1-5` |
+| 2 p.m. Arizona time, weekdays | `CRON_TZ=America/Phoenix 0 14 * * 1-5` |
+| 6 p.m. US Pacific time, every day | `CRON_TZ=America/Los_Angeles 0 18 * * *` |
+| 8 a.m. Dubai time, Sunday to Thursday | `CRON_TZ=Asia/Dubai 0 8 * * 0-4` |
+
+Update `time_label`, `timezone_label` and `days_label` to match, since they appear in the prompt. Then create the scheduled task at claude.ai/code. The easiest way is to ask Claude in a session: *"Create a scheduled task named 'India job search' that starts a new session each run, on the schedule `<cron>`, with the prompt in prompt.out.md, and turn on email and push notifications."*
 
 Then open the task's page and add the connectors under its settings:
 - **Gmail** (required, for the report email)
@@ -93,7 +104,7 @@ Connectors must be added to the task itself. Having them on your account isn't e
 
 ## Changing things later
 
-Edit `profile.md` or `config.json`, run `python3 scripts/make_prompt.py` again, and paste the new `prompt.out.md` into the task's prompt. Or just tell Claude in a session what to change ("run at 9 a.m. instead", "add Chennai", "only fit 75+") and it updates the task.
+Edit `profile.md` or `config.json`, run `python3 scripts/make_prompt.py` again, and paste the new `prompt.out.md` into the task's prompt. Or just tell Claude in a session what to change ("run at 7 p.m. India time instead", "add Chennai", "only fit 75+") and it updates the task.
 
 ### Adding companies
 

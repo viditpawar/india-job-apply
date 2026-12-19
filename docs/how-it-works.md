@@ -23,7 +23,7 @@ LinkedIn answers HTTP 429 when requests come too fast, so the run waits 4–6 se
 
 ## 3. Filter
 
-- **Fresh:** first published inside the window (24 hours; since Friday's run on Mondays). For career boards it uses the original creation time, never "updated".
+- **Fresh:** first published since the previous scheduled run (normally 24 hours; longer after days with no run, at most 4 days). For career boards it uses the original creation time, never "updated".
 - **No reposts:** LinkedIn only shows the "Reposted" label to signed-in users, so the public pages can't be checked for it. Instead the run uses the **job ID**: LinkedIn IDs increase over time, and a repost keeps its original ID. The run takes the highest ID it saw that day and drops any job more than 3,500,000 below it (about a week of LinkedIn postings), because that job was created long before it was "posted". It also drops any job already in the tracker, and any job with the same company and nearly the same title. The cutoff is set by `linkedin_repost_gap` in the config.
 - **No Easy Apply:** on a LinkedIn posting page, the apply button's tracking name starts with `public_jobs_apply-link-offsite` (company site, kept; it may have a suffix such as `_contextual`) or `public_jobs_apply-link-onsite` (Easy Apply, dropped). On Indeed, "Easily apply" jobs are dropped.
 - **Your rules:** titles, years asked, cities, and stated pay below your minimum.

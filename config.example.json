@@ -4,12 +4,12 @@
   "profile_file": "profile.md",
 
   "schedule": {
+    "_comment": "Use your own time zone and time. cron is minute hour day-of-month month day-of-week; 1-5 = Monday to Friday, * = every day. Time zone names: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
     "days_label": "Monday to Friday",
-    "time_label": "2 p.m.",
-    "timezone_label": "MST (Arizona time)",
-    "run_id_suffix": "14",
-    "cron": "CRON_TZ=America/Phoenix 0 14 * * 1-5",
-    "monday_lookback": "since Friday's run (about 72 hours), so weekend postings are not lost"
+    "time_label": "9 a.m.",
+    "timezone_label": "IST (India time)",
+    "run_id_suffix": "09",
+    "cron": "CRON_TZ=Asia/Kolkata 0 9 * * 1-5"
   },
 
   "role_titles": [
