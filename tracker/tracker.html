@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India job feed</title>
+<meta name="claude:search" content="A ranked feed of verified job postings in Indian cities, refreshed by scheduled runs. Each card shows the role, company, city, posting age, fit score, why it fits, gaps and a link to the original posting. Filter by run, city and minimum fit, or search. Works like a personal job board or application shortlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mute:light-dark(#4a5160,#a3aab8);--line:light-dark(#dfe2e8,#262b35);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7db7ef);--card:light-dark(#f6f7f9,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:36px;padding-bottom:18px;border-bottom:3px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:600;margin:0 0 10px}
+.lede{max-width:70ch;color:var(--mute);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:22px 0 0}
+.stats b{display:block;font-size:34px;line-height:1;color:var(--blue)}
+.stats span{font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:18px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=search]{width:min(320px,100%)}
+select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.run{margin:30px 0 8px;font-size:22px;font-weight:600}
+.run small{font-size:14px;color:var(--mute);font-weight:400;margin-left:8px}
+.list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;gap:8px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.rank{font-size:13px;color:var(--mute)}
+h3{margin:0;font-size:19px;line-height:1.25}
+h3 a{color:var(--ink);text-decoration-color:var(--blue);text-underline-offset:3px}
+.co{color:var(--blue);font-weight:600}
+.fit{text-align:center;font-size:28px;font-weight:600;line-height:1;color:var(--red)}
+.fit small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.meta .new{color:var(--red);font-weight:600}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:var(--red)}
+p{margin:0}.why b,.gap b{font-weight:600}.gap{color:var(--mute);font-size:15px}
+.empty{padding:40px 0;color:var(--mute)}
+footer{max-width:1240px;margin:40px auto;padding:16px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+<h1>India job feed</h1>
+<p class="lede">Fresh job postings in Indian cities, ranked by fit against your profile. Every posting was opened and read in full before it was listed. Salary is unknown unless a posting states it.</p>
+<div class="stats" id="stats"></div>
+</header>
+<main>
+<div class="bar">
+<label>Run<select id="fRun"><option value="">All runs</option></select></label>
+<label>City<select id="fCity"><option value="">All cities</option></select></label>
+<label>Minimum fit<select id="fFit"><option value="0">Any</option><option value="70">70+</option><option value="80">80+</option><option value="85">85+</option></select></label>
+<label>Search<input type="search" id="fQ" placeholder="Company, skill, title"></label>
+</div>
+<div id="out"></div>
+</main>
+<footer id="foot"></footer>
+<script type="application/json" id="feed">{"runs":[],"jobs":[],"note":"Filled in by the scheduled job search. Every listed posting was opened before it was added."}</script>
+<script>
+{
+const feed=JSON.parse(document.getElementById('feed').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const jobs=feed.jobs, runs=feed.runs;
+const cities=[...new Set(jobs.map(j=>j.city))].sort();
+$('fRun').innerHTML+=runs.map(r=>`<option value="${esc(r.id)}">${esc(r.label)}</option>`).join('');
+$('fCity').innerHTML+=cities.map(c=>`<option>${esc(c)}</option>`).join('');
+const latest=runs[runs.length-1]||{id:'',label:'the latest run'};
+$('stats').innerHTML=[[jobs.length,'jobs listed so far'],[jobs.filter(j=>j.run===latest.id).length,'new in '+latest.label],[jobs.filter(j=>j.fit>=85).length,'fit 85 or higher'],[jobs.filter(j=>/mumbai/i.test(j.city)).length,'in Mumbai region']].map(([n,t])=>`<div><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+$('foot').textContent=feed.note||'';
+function card(j){return `<article><div class="top"><div><div class="rank">#${j.rank} in ${esc(runs.find(r=>r.id===j.run)?.label||j.run)}</div><h3><a href="${esc(j.url)}">${esc(j.title)}</a></h3><div class="co">${esc(j.company)}</div></div><div class="fit">${j.fit}<small>fit</small></div></div>
+<div class="meter"><i style="width:${Math.max(0,Math.min(100,j.fit))}%"></i></div>
+<div class="meta"><span>${esc(j.location)}</span><span class="${j.age_days<=3?'new':''}">Posted ${esc(j.posted)}</span><span>Experience: ${esc(j.exp||'not stated')}</span><span>Salary: ${esc(j.salary||'Unknown')}</span>${j.applicants?`<span>${esc(j.applicants)}</span>`:''}<span>via ${esc(j.source)}</span></div>
+<p class="why"><b>Why it fits:</b> ${esc(j.why)}</p>${j.gaps?`<p class="gap"><b>Gaps or risks:</b> ${esc(j.gaps)}</p>`:''}</article>`}
+function draw(){const r=$('fRun').value,c=$('fCity').value,f=+$('fFit').value,q=$('fQ').value.trim().toLowerCase();
+const keep=jobs.filter(j=>(!r||j.run===r)&&(!c||j.city===c)&&j.fit>=f&&(!q||(j.title+' '+j.company+' '+j.why+' '+j.gaps).toLowerCase().includes(q)));
+const html=[...runs].reverse().map(run=>{const js=keep.filter(j=>j.run===run.id).sort((a,b)=>a.rank-b.rank);return js.length?`<h2 class="run">${esc(run.label)}<small>${js.length} jobs</small></h2><div class="list">${js.map(card).join('')}</div>`:''}).join('');
+$('out').innerHTML=html||'<p class="empty">No jobs match these filters.</p>'}
+for(const id of ['fRun','fCity','fFit'])$(id).addEventListener('change',draw);
+$('fQ').addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>

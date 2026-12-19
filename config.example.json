@@ -1,0 +1,71 @@
+{
+  "_comment": "Copy this file to config.json and edit it. config.json is git-ignored so your details stay private.",
+
+  "profile_file": "profile.md",
+
+  "schedule": {
+    "days_label": "Monday to Friday",
+    "time_label": "2 p.m.",
+    "timezone_label": "MST (Arizona time)",
+    "run_id_suffix": "14",
+    "cron": "CRON_TZ=America/Phoenix 0 14 * * 1-5",
+    "monday_lookback": "since Friday's run (about 72 hours), so weekend postings are not lost"
+  },
+
+  "role_titles": [
+    "Cloud Engineer",
+    "DevOps Engineer",
+    "Site Reliability Engineer",
+    "Platform Engineer",
+    "Infrastructure Engineer",
+    "Software Engineer (cloud / infrastructure / platform focused)"
+  ],
+  "experience_rule": "Entry-to-mid level: roughly 2 to 6 years asked. \"Senior\" titles are fine only when the posting asks for about 6 years or less.",
+  "skip_rule": "Skip staff, principal, lead, architect, manager, intern and fresher roles, pure support/helpdesk, Windows/VMware/Oracle/SAP admin roles, and Java or .NET developer roles.",
+
+  "primary_region": { "label": "Mumbai region", "includes": "Mumbai, Navi Mumbai, Thane" },
+  "other_cities": ["Bengaluru", "Pune", "Hyderabad", "Gurugram", "Chennai"],
+  "include_remote_india": true,
+
+  "min_salary_lpa": 18,
+  "min_fit": 60,
+  "max_jobs_per_run": 40,
+
+  "search_keywords": [
+    "DevOps Engineer",
+    "Site Reliability Engineer",
+    "Cloud Engineer",
+    "Platform Engineer",
+    "Infrastructure Engineer",
+    "Software Engineer Infrastructure"
+  ],
+  "linkedin_locations": [
+    "Mumbai, Maharashtra, India",
+    "Navi Mumbai, Maharashtra, India",
+    "Thane, Maharashtra, India",
+    "Bengaluru, Karnataka, India",
+    "Pune, Maharashtra, India",
+    "Hyderabad, Telangana, India",
+    "Gurugram, Haryana, India",
+    "Chennai, Tamil Nadu, India"
+  ],
+  "indeed_keywords": ["DevOps Engineer", "Site Reliability Engineer", "Cloud Engineer", "Platform Engineer", "Infrastructure Engineer"],
+  "indeed_cities": ["Mumbai", "Bengaluru", "Pune", "Hyderabad", "remote"],
+
+  "boards": {
+    "greenhouse": ["razorpaysoftwareprivatelimited", "groww", "slice", "druva", "inmobi", "clear", "porter", "hackerrank", "sumologic", "netskope", "fivetran", "databricks", "stripe", "okta", "zscaler", "rubrik", "mongodb", "coinbase", "datadog", "elastic", "gitlab", "cloudflare", "twilio"],
+    "lever": ["zeta", "meesho", "cred", "paytm", "mindtickle", "fampay", "fi", "porter", "pocketfm"],
+    "ashby": ["sarvam", "navi", "atlan"]
+  },
+  "cutshort_pages": [
+    "https://cutshort.io/jobs/devops-jobs",
+    "https://cutshort.io/jobs/devops-jobs-in-mumbai",
+    "https://cutshort.io/jobs/devops-jobs-in-bangalore-bengaluru",
+    "https://cutshort.io/jobs/cloud-jobs"
+  ],
+
+  "linkedin_repost_gap": 3500000,
+
+  "tracker_slug": "PASTE-YOUR-TRACKER-ARTIFACT-SLUG",
+  "tracker_url": "PASTE-YOUR-TRACKER-ARTIFACT-URL"
+}

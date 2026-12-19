@@ -1,0 +1,7 @@
+# Personal details: never commit these
+profile.md
+config.json
+prompt.out.md
+*.pdf
+.DS_Store
+__pycache__/

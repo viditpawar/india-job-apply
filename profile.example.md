@@ -1,0 +1,13 @@
+- Cloud / DevOps engineer, Indian citizen, looking for a full-time role in India. Notice period: about 2 weeks.
+- Experience (newest first):
+  - Cloud Engineer at Example Corp (Jul 2022 to now): AWS landing zones, EKS, Terraform modules, GitHub Actions pipelines.
+  - Support Engineer at Example Systems (Jan 2021 to Jun 2022): Linux, monitoring, incident response.
+  - Total: about 4 years full-time.
+- Education: BE Computer Engineering, Example University (2021).
+- Strong skills: Terraform, AWS (EKS, EC2, IAM, S3, Lambda, CloudWatch, RDS), Azure (AKS, Key Vault), Kubernetes, Helm, Argo CD, GitHub Actions, Jenkins, Docker, Python, Bash, Prometheus, Grafana, Datadog, incident response and RCA.
+- Results worth matching against (use your own numbers):
+  - Cut environment setup from 2 weeks to 1 day with reusable Terraform modules.
+  - Brought service availability to 99.9% with multi-AZ autoscaling.
+  - Reduced monthly cloud spend by 20% through rightsizing.
+- Certifications: HashiCorp Terraform Associate, AWS Solutions Architect Associate.
+- Gaps (skills you do NOT have, so the search scores honestly): GCP, Java, OpenShift, service mesh.
